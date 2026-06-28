@@ -1,0 +1,19 @@
+
+#python 3.11
+
+langchain==0.3.7
+langchain-community==0.3.7
+langchain-groq==0.2.1
+langchain-huggingface==0.1.2
+langchain-core==0.3.18
+langgraph==0.2.45
+chromadb==0.5.18
+sentence-transformers==3.3.1
+pypdf==5.1.0
+duckduckgo-search==6.3.7
+python-dotenv==1.0.1
+pandas==2.2.3
+matplotlib==3.9.2
+seaborn==0.13.2
+notebook==7.3.1
+ipykernel==6.29.5

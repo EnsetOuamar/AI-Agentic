@@ -1,0 +1,36 @@
+INTRODUCTION AUX RÉSEAUX DE NEURONES ARTIFICIELS
+
+1. Définition
+Un réseau de neurones artificiel (RNA) est un modèle de calcul inspiré du fonctionnement
+du cerveau humain. Il est composé de neurones artificiels organisés en couches :
+- Couche d'entrée : reçoit les données brutes
+- Couches cachées : effectuent les transformations
+- Couche de sortie : produit le résultat final
+
+2. Fonctionnement
+Chaque neurone reçoit des entrées, les multiplie par des poids, les additionne,
+puis applique une fonction d'activation (ReLU, Sigmoid, Tanh) pour produire une sortie.
+La formule est : output = activation(somme(xi * wi) + biais)
+
+3. Apprentissage
+Le réseau apprend par rétropropagation (backpropagation) :
+- Phase forward : calcul des prédictions
+- Calcul de la perte (loss function : MSE, Cross-entropy)
+- Phase backward : calcul des gradients
+- Mise à jour des poids via descente de gradient
+
+4. Types de réseaux
+- Perceptron multicouche (MLP) : pour les données tabulaires
+- Réseau convolutif (CNN) : pour les images
+- Réseau récurrent (RNN/LSTM) : pour les séquences temporelles
+- Transformer : pour le traitement du langage naturel
+
+5. Applications
+Classification d'images, reconnaissance vocale, traduction automatique,
+détection de fraude, recommandation de produits, diagnostic médical.
+
+6. Hyperparamètres importants
+- Taux d'apprentissage (learning rate) : contrôle la vitesse de convergence
+- Batch size : nombre d'exemples traités simultanément
+- Nombre d'époques : nombre de passages sur les données d'entraînement
+- Dropout : technique de régularisation pour éviter le surapprentissage

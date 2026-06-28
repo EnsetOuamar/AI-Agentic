@@ -1,0 +1,52 @@
+MACHINE LEARNING : CONCEPTS FONDAMENTAUX
+
+1. Définition du Machine Learning
+Le Machine Learning (ML) est une branche de l'intelligence artificielle qui permet
+aux systèmes d'apprendre automatiquement à partir des données sans être explicitement
+programmés. Il s'agit de construire des modèles mathématiques capables de généraliser.
+
+2. Types d'apprentissage
+
+2.1 Apprentissage supervisé
+- Données étiquetées (features + labels)
+- Algorithmes : Régression linéaire, Régression logistique, SVM, Arbres de décision,
+  Random Forest, Gradient Boosting (XGBoost, LightGBM)
+- Tâches : Classification, Régression
+
+2.2 Apprentissage non supervisé
+- Données sans étiquettes
+- Algorithmes : K-Means, DBSCAN, PCA, Autoencodeurs
+- Tâches : Clustering, Réduction de dimensionnalité
+
+2.3 Apprentissage par renforcement
+- Agent qui interagit avec un environnement
+- Algorithmes : Q-Learning, PPO, A3C
+- Applications : Jeux vidéo, robotique, trading
+
+3. Pipeline ML standard
+Collecte des données → Prétraitement → Feature Engineering →
+Sélection du modèle → Entraînement → Évaluation → Déploiement
+
+4. Métriques d'évaluation
+- Classification : Accuracy, Précision, Rappel, F1-Score, AUC-ROC
+- Régression : MAE, MSE, RMSE, R²
+
+5. Problèmes courants
+- Surapprentissage (overfitting) : le modèle mémorise les données d'entraînement
+- Sous-apprentissage (underfitting) : le modèle est trop simple
+- Dérive des données (data drift) : les données de production diffèrent de l'entraînement
+- Déséquilibre des classes : une classe est beaucoup plus représentée
+
+6. Comparaison ML classique vs Deep Learning
+ML Classique :
+- Requiert feature engineering manuel
+- Fonctionne bien avec peu de données (< 10 000 exemples)
+- Modèles interprétables (arbres de décision)
+- Entraînement rapide sur CPU
+
+Deep Learning :
+- Extraction automatique des features
+- Nécessite beaucoup de données (> 100 000 exemples)
+- Modèles boîte noire (peu interprétables)
+- Nécessite GPU pour l'entraînement
+- Performant sur images, texte, audio

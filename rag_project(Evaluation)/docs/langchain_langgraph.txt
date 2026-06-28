@@ -1,0 +1,73 @@
+LANGCHAIN ET LANGGRAPH : FRAMEWORKS POUR LES AGENTS IA
+
+1. LangChain
+LangChain est un framework open-source pour développer des applications basées
+sur les LLMs. Il fournit des abstractions pour :
+- Connecter les LLMs à des sources de données externes
+- Créer des chaînes de traitement (chains)
+- Développer des agents intelligents
+
+1.1 Composants principaux
+- Models : interfaces pour LLMs (ChatOpenAI, ChatGroq, ChatGoogleGenerativeAI)
+- Prompts : templates de prompts (PromptTemplate, ChatPromptTemplate)
+- Chains : séquences d'opérations (LLMChain, RetrievalQA)
+- Memory : gestion de l'historique de conversation
+- Tools : outils que les agents peuvent utiliser
+- Agents : entités qui décident quels outils utiliser
+
+1.2 Limitation de create_react_agent
+La méthode create_react_agent de LangChain crée un agent avec une boucle
+de raisonnement prédéfinie. Elle est simple mais manque de flexibilité :
+- Pas de contrôle fin sur le flux d'exécution
+- Difficile de personnaliser la logique de décision
+- Pas de gestion d'état complexe
+- Difficile de déboguer et visualiser
+
+2. LangGraph
+LangGraph est une bibliothèque construite sur LangChain pour créer des agents
+sous forme de graphes orientés. Elle offre :
+
+2.1 Concepts fondamentaux
+- StateGraph : graphe avec état partagé entre les nœuds
+- State : TypedDict définissant les variables accessibles à tous les nœuds
+- Nodes : fonctions Python représentant des étapes de traitement
+- Edges : connexions entre les nœuds
+- Conditional Edges : décisions basées sur l'état actuel
+
+2.2 Avantages de LangGraph
+- Contrôle total sur le flux d'exécution
+- Facilité de débogage (visualisation du graphe)
+- Gestion de la mémoire avec MemorySaver (checkpointing)
+- Support des cycles (boucles de raisonnement personnalisées)
+- Parallélisation possible de certains nœuds
+
+2.3 Exemple de graphe
+workflow = StateGraph(AgentState)
+workflow.add_node("retrieve", retrieve_node)
+workflow.add_node("grade", grade_documents_node)
+workflow.add_node("generate", generate_node)
+workflow.add_node("web_search", web_search_node)
+workflow.set_entry_point("retrieve")
+workflow.add_conditional_edges("grade", decide_action, {...})
+app = workflow.compile(checkpointer=MemorySaver())
+
+2.4 Gestion de la mémoire
+MemorySaver sauvegarde l'état du graphe après chaque nœud.
+Cela permet de reprendre une conversation là où elle s'est arrêtée.
+config = {"configurable": {"thread_id": "conversation_1"}}
+result = app.invoke({"question": "..."}, config=config)
+
+3. Comparaison LangChain vs LangGraph
+LangChain create_agent :
+- Simple à utiliser
+- Boucle ReAct prédéfinie
+- Peu flexible
+- Difficile à personnaliser
+
+LangGraph :
+- Plus complexe à configurer
+- Flux entièrement personnalisable
+- Visualisation du graphe
+- Gestion d'état avancée
+- Support des cycles et branches conditionnelles
+- Recommandé pour les systèmes de production

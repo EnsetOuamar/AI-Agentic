@@ -1,0 +1,14 @@
+{
+  "total_questions": 20,
+  "questions_simples": 10,
+  "questions_complexes": 10,
+  "temps_moyen_total": 16.64,
+  "temps_moyen_simple": 13.04,
+  "temps_moyen_complexe": 20.24,
+  "score_moyen_total": 4.65,
+  "score_moyen_simple": 4.3,
+  "score_moyen_complexe": 5.0,
+  "taux_web_utilise": 15.0,
+  "docs_moyens": 1.35,
+  "taux_succes": 95.0
+}

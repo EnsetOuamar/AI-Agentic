@@ -1,0 +1,60 @@
+TRAITEMENT DU LANGAGE NATUREL ET TRANSFORMERS
+
+1. Définition du NLP
+Le Traitement du Langage Naturel (NLP) est le domaine de l'IA qui permet aux machines
+de comprendre, interpréter et générer le langage humain.
+
+2. Évolution historique
+- Années 1950-1980 : Systèmes à base de règles (grammaires formelles)
+- Années 1990-2010 : Modèles statistiques (HMM, CRF, SVM)
+- 2013 : Word2Vec (représentations vectorielles des mots)
+- 2014 : Seq2Seq avec attention (traduction automatique)
+- 2017 : Architecture Transformer (Attention is All You Need)
+- 2018 : BERT (Google) - modèle bidirectionnel
+- 2019 : GPT-2 (OpenAI) - génération de texte
+- 2020 : GPT-3 (175 milliards de paramètres)
+- 2022 : ChatGPT, InstructGPT
+- 2023-2024 : GPT-4, Llama, Mistral, Gemini, Claude
+
+3. Architecture Transformer
+3.1 Mécanisme d'attention
+L'attention permet au modèle de se concentrer sur les parties pertinentes de l'entrée.
+Formule : Attention(Q, K, V) = softmax(QK^T / sqrt(dk)) * V
+- Q (Query) : la question posée
+- K (Key) : les clés des tokens
+- V (Value) : les valeurs des tokens
+
+3.2 Multi-Head Attention
+Plusieurs têtes d'attention en parallèle permettent de capturer différents aspects
+des relations entre les tokens.
+
+3.3 Encodeur et Décodeur
+- Encodeur (BERT) : comprend le contexte bidirectionnel
+- Décodeur (GPT) : génère le texte de gauche à droite
+- Encodeur-Décodeur (T5, BART) : pour la traduction, le résumé
+
+4. Tâches NLP principales
+- Classification de texte : sentiment analysis, détection de spam
+- NER (Named Entity Recognition) : extraction d'entités
+- Question-Answering : répondre à des questions
+- Résumé automatique : abstractive et extractive
+- Traduction automatique
+- Génération de texte
+
+5. Large Language Models (LLMs)
+5.1 Caractéristiques
+- Pré-entraîné sur des milliards de tokens de texte
+- Fine-tuning possible sur des tâches spécifiques
+- Capacités émergentes (few-shot, zero-shot learning)
+
+5.2 Prompting
+- Zero-shot : sans exemple
+- Few-shot : avec quelques exemples
+- Chain-of-Thought (CoT) : raisonnement étape par étape
+- ReAct : Reasoning + Acting (pour les agents)
+
+5.3 Limites des LLMs
+- Hallucinations : génération d'informations fausses
+- Connaissance figée (knowledge cutoff)
+- Fenêtre de contexte limitée
+- Coût computationnel élevé

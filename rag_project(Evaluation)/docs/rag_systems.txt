@@ -1,0 +1,55 @@
+SYSTÈMES RAG (RETRIEVAL-AUGMENTED GENERATION)
+
+1. Définition
+RAG (Retrieval-Augmented Generation) est une architecture qui combine :
+- Un module de récupération (Retrieval) : cherche les documents pertinents
+- Un modèle génératif (LLM) : génère une réponse basée sur les documents trouvés
+
+L'objectif est de réduire les hallucinations des LLMs et d'ancrer les réponses
+dans des sources vérifiables.
+
+2. Architecture RAG classique
+Question utilisateur → Embedding de la question → Recherche vectorielle →
+Documents pertinents → Prompt enrichi → LLM → Réponse
+
+3. Composants techniques
+3.1 Chargement et découpage des documents
+- Loaders : PyPDFLoader, TextLoader, WebBaseLoader
+- Splitters : RecursiveCharacterTextSplitter (chunk_size=500, overlap=50)
+
+3.2 Vectorisation (Embeddings)
+- all-MiniLM-L6-v2 (HuggingFace, gratuit, 384 dimensions)
+- text-embedding-ada-002 (OpenAI)
+- models/embedding-001 (Google)
+
+3.3 Base vectorielle
+- ChromaDB : légère, locale, open-source
+- FAISS : rapide pour grandes collections
+- Pinecone : cloud, scalable
+- Weaviate : open-source avec fonctions avancées
+
+3.4 Stratégies de récupération
+- Similarité cosinus (dense retrieval)
+- BM25 (sparse retrieval)
+- Hybrid search (combinaison des deux)
+
+4. Agentic RAG
+Différence avec RAG classique :
+- L'agent décide QUAND et COMMENT utiliser le retriever
+- Peut utiliser plusieurs outils (web search, calculatrice, API)
+- Capacité de raisonnement multi-étapes (Chain-of-Thought)
+- Mémoire de conversation (LangGraph MemorySaver)
+- Boucle de rétroaction : évalue si les documents sont pertinents
+
+5. LangGraph pour Agentic RAG
+LangGraph permet de définir le flux de raisonnement comme un graphe :
+- Nœuds : fonctions Python (retrieve, grade, generate, web_search)
+- Edges : connexions entre nœuds
+- Edges conditionnels : décisions basées sur l'état
+- State : dictionnaire partagé entre tous les nœuds
+
+6. Métriques d'évaluation RAG
+- Faithfulness : la réponse est-elle fidèle aux documents ?
+- Answer Relevancy : la réponse répond-elle à la question ?
+- Context Recall : les bons documents ont-ils été récupérés ?
+- Context Precision : les documents récupérés sont-ils tous pertinents ?
